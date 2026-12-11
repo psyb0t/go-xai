@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.5, 2026-12-11
+
+- The `go` line in `go.mod` moves from 1.26.11 to 1.26.12, so building the module needs Go 1.26.12 or newer. Go 1.26.11 ships standard library vulnerabilities, including GO-2026-7049 in `net/http`, that govulncheck reported.
+- `Dockerfile.dev` now uses `golang:1.26.12-trixie` at its new digest, and the agent skill setup reference names Go 1.26.12.
+- No field, method or type changed.
+
 ## v0.2.4, 2026-11-20
 
 - The `go` line in `go.mod` moves from 1.26.10 to 1.26.11, so building the module needs Go 1.26.11 or newer. Go 1.26.10 ships a `net/http` vulnerability (GO-2026-6859) that govulncheck reported.
