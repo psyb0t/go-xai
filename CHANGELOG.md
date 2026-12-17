@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.6, 2026-12-17
+
+- Regenerated the generated code (1 file changed, 60 insertions(+), 1 deletion(-)).
+- `CompactionOutputItem.Type`: changed from string to CompactionOutputItem_Type.
+- `CompactionOutputItem`: old is comparable, new is not.
+- `CompactionOutputItemType0`: added.
+- `CompactionOutputItemType0Compaction`: added.
+- `CompactionOutputItem_Type`: added.
+
 ## v0.2.5, 2026-12-11
 
 - The `go` line in `go.mod` moves from 1.26.11 to 1.26.12, so building the module needs Go 1.26.12 or newer. Go 1.26.11 ships standard library vulnerabilities, including GO-2026-7049 in `net/http`, that govulncheck reported.

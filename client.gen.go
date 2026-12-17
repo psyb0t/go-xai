@@ -47,6 +47,21 @@ func (e CodeInterpreterOutput1Type) Valid() bool {
 	}
 }
 
+// Defines values for CompactionOutputItemType0.
+const (
+	CompactionOutputItemType0Compaction CompactionOutputItemType0 = "compaction"
+)
+
+// Valid indicates whether the value is a known member of the CompactionOutputItemType0 enum.
+func (e CompactionOutputItemType0) Valid() bool {
+	switch e {
+	case CompactionOutputItemType0Compaction:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ContentFormat.
 const (
 	ContentFormatOriginal ContentFormat = "original"
@@ -1735,7 +1750,15 @@ type CompactionOutputItem struct {
 	Id *string `json:"id,omitempty"`
 
 	// Type The type of the item. Always `"compaction"`.
-	Type string `json:"type"`
+	Type CompactionOutputItem_Type `json:"type"`
+}
+
+// CompactionOutputItemType0 Type tag for a compaction item. Always `"compaction"`.
+type CompactionOutputItemType0 string
+
+// CompactionOutputItem_Type The type of the item. Always `"compaction"`.
+type CompactionOutputItem_Type struct {
+	union json.RawMessage
 }
 
 // CompleteRequest (Legacy) Anthropic compatible complete request on `/v1/complete` endpoint.
@@ -5593,6 +5616,42 @@ func (t CodeInterpreterOutput) MarshalJSON() ([]byte, error) {
 }
 
 func (t *CodeInterpreterOutput) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCompactionOutputItemType0 returns the union data inside the CompactionOutputItem_Type as a CompactionOutputItemType0
+func (t CompactionOutputItem_Type) AsCompactionOutputItemType0() (CompactionOutputItemType0, error) {
+	var body CompactionOutputItemType0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCompactionOutputItemType0 overwrites any union data inside the CompactionOutputItem_Type as the provided CompactionOutputItemType0
+func (t *CompactionOutputItem_Type) FromCompactionOutputItemType0(v CompactionOutputItemType0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCompactionOutputItemType0 performs a merge with any union data inside the CompactionOutputItem_Type, using the provided CompactionOutputItemType0
+func (t *CompactionOutputItem_Type) MergeCompactionOutputItemType0(v CompactionOutputItemType0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CompactionOutputItem_Type) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CompactionOutputItem_Type) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
