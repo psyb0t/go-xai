@@ -3566,13 +3566,13 @@ type ModelInputContentItem1 struct {
 // ModelInputContentItem1Type defines model for ModelInputContentItem.1.Type.
 type ModelInputContentItem1Type string
 
-// ModelInputContentItem2 Image input. Note: Storing and fetching images is not fully supported at the moment.
+// ModelInputContentItem2 Image input for vision models. Set either `image_url` or `file_id`.
 type ModelInputContentItem2 struct {
-	// FileId Only included for compatibility.
+	// FileId File ID of an uploaded image from the Files API. Mutually exclusive with `image_url`.
 	FileId *string `json:"file_id,omitempty"`
 
-	// ImageUrl A public URL of image prompt, only available for vision models.
-	ImageUrl string                     `json:"image_url"`
+	// ImageUrl Public URL or base64 data URL of the image. Mutually exclusive with `file_id`.
+	ImageUrl *string                    `json:"image_url,omitempty"`
 	Type     ModelInputContentItem2Type `json:"type"`
 }
 

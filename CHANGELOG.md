@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.0, 2026-12-22
+
+- `ModelInputContentItem2.ImageUrl`: changed from `string` to `*string` and now serializes as `image_url,omitempty`. Callers that assign or read it as a string must change their code.
+- `ModelInputContentItem2` and its `FileId` and `ImageUrl` doc comments now say an image input sets either `image_url` or `file_id`. `ImageUrl` accepts a public URL or a base64 data URL, and `FileId` is the ID of an image uploaded through the Files API.
+- The upstream spec version is unknown for this regeneration.
+
 ## v0.2.6, 2026-12-17
 
 - Regenerated the generated code (1 file changed, 60 insertions(+), 1 deletion(-)).
