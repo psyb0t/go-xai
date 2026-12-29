@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.1, 2026-12-29
+
+- Added `ChatRequest.MinP` (`*float32`, JSON `min_p`). Min-p sampling excludes tokens whose probability is below `min_p` times the probability of the most likely token. It is disabled when unset.
+- The upstream spec version is unknown for this regeneration.
+
 ## v0.3.0, 2026-12-22
 
 - `ModelInputContentItem2.ImageUrl`: changed from `string` to `*string` and now serializes as `image_url,omitempty`. Callers that assign or read it as a string must change their code.

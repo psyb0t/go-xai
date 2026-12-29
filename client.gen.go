@@ -1497,6 +1497,9 @@ type ChatRequest struct {
 	// Messages A list of messages that make up the chat conversation. Different models support different message types, such as image and text.
 	Messages *[]Message `json:"messages,omitempty"`
 
+	// MinP Min-p sampling: tokens whose probability is below `min_p` times the probability of the most likely token are excluded from sampling. Disabled when unset.
+	MinP *float32 `json:"min_p,omitempty"`
+
 	// Model Model name for the model to use. Obtainable from <https://console.x.ai/team/default/models> or <https://docs.x.ai/docs/models>.
 	Model *string `json:"model,omitempty"`
 
