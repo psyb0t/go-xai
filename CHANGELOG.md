@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.2, 2026-12-31
+
+- The doc comments on `ChatRequest.MinP` and `ModelRequest.MinP` now say that when a model has a default `min_p`, requests that omit it or send a lower value are sampled at that default. Without a model default, min-p sampling stays disabled when unset.
+- No field, method or type changed.
+
 ## v0.3.1, 2026-12-29
 
 - Added `ChatRequest.MinP` (`*float32`, JSON `min_p`). Min-p sampling excludes tokens whose probability is below `min_p` times the probability of the most likely token. It is disabled when unset.
